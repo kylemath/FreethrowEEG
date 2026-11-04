@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: unsrtnat.bst
+Database file #1: references.bib
+Warning--empty publisher in hatfield2020cognitive
+You've used 64 entries,
+            2481 wiz_defined-function locations,
+            981 strings with 20246 characters,
+and the built_in function-call counts, 29769 in all, are:
+= -- 2434
+> -- 1970
+< -- 12
++ -- 724
+- -- 596
+* -- 2766
+:= -- 4967
+add.period$ -- 257
+call.type$ -- 64
+change.case$ -- 128
+chr.to.int$ -- 64
+cite$ -- 65
+duplicate$ -- 1256
+empty$ -- 2412
+format.name$ -- 668
+if$ -- 6109
+int.to.chr$ -- 1
+int.to.str$ -- 65
+missing$ -- 64
+newline$ -- 392
+num.names$ -- 192
+pop$ -- 402
+preamble$ -- 1
+purify$ -- 64
+quote$ -- 0
+skip$ -- 697
+stack$ -- 0
+substring$ -- 1578
+swap$ -- 161
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 448
+warning$ -- 1
+while$ -- 242
+width$ -- 0
+write$ -- 966
+(There was 1 warning)
