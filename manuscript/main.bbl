@@ -1,4 +1,4 @@
-\begin{thebibliography}{64}
+\begin{thebibliography}{66}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -138,9 +138,17 @@ Kyle~E. Mathewson, Jonathan~P. Kuziek, Joanna E.~M. Scanlon, and Daniel Robles.
 \newblock \emph{Psychophysiology}, 61\penalty0 (9):\penalty0 e14603, 2024.
 \newblock \doi{10.1111/psyp.14603}.
 
+\bibitem[Blum et~al.(2021)Blum, H{\"o}lle, Bleichner, and
+  Debener]{blum2021pocketable}
+Sarah Blum, Daniel H{\"o}lle, Martin~G. Bleichner, and Stefan Debener.
+\newblock Pocketable labs for everyone: Synchronized multi-sensor data
+  streaming and recording on smartphones with the lab streaming layer.
+\newblock \emph{Sensors}, 21\penalty0 (23):\penalty0 8135, 2021.
+\newblock \doi{10.3390/s21238135}.
+
 \bibitem[Krigolson et~al.(2017)Krigolson, Williams, Norton, Hassall, and
   Colino]{krigolson2017choosing}
-Olave~E. Krigolson, Chad~C. Williams, Angela Norton, Cameron~D. Hassall, and
+Olav~E. Krigolson, Chad~C. Williams, Angela Norton, Cameron~D. Hassall, and
   Francisco~L. Colino.
 \newblock Choosing muse: Validation of a low-cost, portable eeg system for erp
   research.
@@ -149,7 +157,7 @@ Olave~E. Krigolson, Chad~C. Williams, Angela Norton, Cameron~D. Hassall, and
 
 \bibitem[Krigolson et~al.(2021)Krigolson, Hammerstrom, Abimbola, Trska, Wright,
   Hecker, and Binsted]{krigolson2021using}
-Olave~E. Krigolson, Mathew~R. Hammerstrom, Wande Abimbola, Robert Trska,
+Olav~E. Krigolson, Mathew~R. Hammerstrom, Wande Abimbola, Robert Trska,
   Bruce~W. Wright, Kent~G. Hecker, and Gordon Binsted.
 \newblock Using muse: Rapid mobile assessment of brain performance.
 \newblock \emph{Frontiers in Neuroscience}, 15:\penalty0 634147, 2021.
@@ -473,6 +481,14 @@ Nadine Svenja~Josée Jacobsen, Sarah Blum, Karsten Witt, and Stefan Debener.
 \newblock \emph{European Journal of Neuroscience}, 54\penalty0 (12):\penalty0
   8421--8440, 2021.
 \newblock \doi{10.1111/ejn.14965}.
+
+\bibitem[Gwin et~al.(2010)Gwin, Gramann, Makeig, and Ferris]{gwin2010removal}
+Joseph~T. Gwin, Klaus Gramann, Scott Makeig, and Daniel~P. Ferris.
+\newblock Removal of movement artifact from high-density eeg recorded during
+  walking and running.
+\newblock \emph{Journal of Neurophysiology}, 103\penalty0 (6):\penalty0
+  3526--3534, 2010.
+\newblock \doi{10.1152/jn.00105.2010}.
 
 \bibitem[Thompson et~al.(2008)Thompson, Steffert, Ros, Leach, and
   Gruzelier]{thompson2008eeg}

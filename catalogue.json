@@ -1,0 +1,14 @@
+{
+  "id": "FreeThrowEEG",
+  "title": "Free Throw Eeg",
+  "oneLiner": "This program records your brain activity while shooting free throws, helping you understand your mental state during successful and unsuccessful shots.",
+  "kind": "project",
+  "status": "active",
+  "demoUrl": "https://kylemath.github.io/FreethrowEEG",
+  "server": {
+    "type": "static",
+    "port": 8080,
+    "openPath": "/",
+    "autoStart": false
+  }
+}

@@ -71,15 +71,15 @@ def _convert_shot_eegdata(eeg_data):
     return converted
 
 
-def _compute_band_power_from_raw(raw_channels, sample_rate, window_sec=1.0, step_sec=0.25):
+def _compute_band_power_from_raw(raw_channels, sample_rate, window_sec=1.0, step_sec=0.25, electrodes=None):
     """Compute continuous band power from raw electrode channels.
 
-    Averages across electrodes, applies bandpass filters, and computes
-    power in sliding windows.
+    Averages across specified electrodes (or all electrodes if None), applies
+    bandpass filters, and computes power in sliding windows.
 
     Returns (timestamps, bands_dict) where bands_dict maps band name to power array.
     """
-    electrode_names = list(raw_channels.keys())
+    electrode_names = [e for e in (electrodes or raw_channels.keys()) if e in raw_channels]
     if not electrode_names:
         return np.array([]), {b: np.array([]) for b in BANDS}
 

@@ -720,7 +720,31 @@ def main():
         "combined_parsimonious_3feat": _eval_model_complete(X_parsimonious3, y_can),
     }
 
+    # -------------------------------------------------------------------------
+    # 7. Telemetry Clock Drift & Multimodal Timing Audit
+    # -------------------------------------------------------------------------
+    s2_blocks_meta = arc["telemetry_and_yield"]["session2_blocks"]
+    clock_audit = {}
+    for b_key in ["block1", "block2", "block3"]:
+        b_meta = s2_blocks_meta[b_key]
+        s_dur = float(b_meta["sample_duration_sec"])
+        w_dur = float(b_meta["wall_clock_duration_sec"])
+        n_samp = int(round(s_dur * 256.0))
+        drift_sec = w_dur - s_dur
+        drift_pct = (drift_sec / w_dur) * 100.0 if w_dur > 0 else 0.0
+        eff_fs = n_samp / w_dur if w_dur > 0 else 256.0
+        clock_audit[b_key] = {
+            "n_samples": n_samp,
+            "sample_duration_sec": s_dur,
+            "wall_clock_duration_sec": w_dur,
+            "wall_clock_duration_min": w_dur / 60.0,
+            "drift_sec": drift_sec,
+            "drift_pct": drift_pct,
+            "effective_sample_rate_hz": eff_fs,
+        }
+
     out_data = {
+        "telemetry_clock_drift_audit": clock_audit,
         "detrended_preshot_analysis": detrended_results,
         "abr_unified_comparison": abr_unified,
         "expanded_biomechanics_canonical25": can25_comps,

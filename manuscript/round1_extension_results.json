@@ -1,4 +1,33 @@
 {
+  "telemetry_clock_drift_audit": {
+    "block1": {
+      "n_samples": 49008,
+      "sample_duration_sec": 191.4375,
+      "wall_clock_duration_sec": 1501.209,
+      "wall_clock_duration_min": 25.02015,
+      "drift_sec": 1309.7715,
+      "drift_pct": 87.2477782906977,
+      "effective_sample_rate_hz": 32.645687575813895
+    },
+    "block2": {
+      "n_samples": 363396,
+      "sample_duration_sec": 1419.515625,
+      "wall_clock_duration_sec": 1420.749,
+      "wall_clock_duration_min": 23.67915,
+      "drift_sec": 1.2333750000000236,
+      "drift_pct": 0.08681160430167634,
+      "effective_sample_rate_hz": 255.77776229298772
+    },
+    "block3": {
+      "n_samples": 383112,
+      "sample_duration_sec": 1496.53125,
+      "wall_clock_duration_sec": 1497.838,
+      "wall_clock_duration_min": 24.963966666666668,
+      "drift_sec": 1.3067499999999654,
+      "drift_pct": 0.08724241206325152,
+      "effective_sample_rate_hz": 255.77665942511808
+    }
+  },
   "detrended_preshot_analysis": {
     "delta": {
       "raw_n78": {

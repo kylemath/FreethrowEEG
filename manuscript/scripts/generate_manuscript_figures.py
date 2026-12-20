@@ -134,7 +134,7 @@ def generate_fig1(res):
     ax_a.text(1, 45, "Generation 2: Zero-Install Browser Pipeline (Outdoor & Session 2)",
               fontsize=8.8, fontweight="bold", color=COL_MADE)
     draw_box(ax_a, 1, 7, 28, 34, "Web Bluetooth + WebRTC",
-             ["Direct GATT Stream (256 Hz)", "30 fps WebM Video", "Audio-Cued State Machine"],
+             ["Direct GATT Stream (256 Hz)", "500 ms BLE Packet Watchdog", "30 fps WebM + Audio Cue"],
              fc="#E8F8F5", ec=COL_MADE, title_col="#00664B")
     draw_box(ax_a, 35, 7, 31, 34, "Sliding FFT & Pose",
              ["256-pt Hann Window (1.0 s)", "60 Hz Notch + Bandpass", "MediaPipe 33-Joint Pose"],
@@ -334,14 +334,15 @@ def generate_fig2(res):
 
     categories = [
         "Session 1\nPilot",
+        "Outdoor\nPilot",
         "Session 2\nBlock 1",
         "Session 2\nBlock 2",
         "Session 2\nBlock 3",
         "Blocks 2+3\nCombined",
     ]
-    valid_pct = [100.0, 7.5, 97.5, 90.0, 93.75]
-    cue_excl_pct = [0.0, 0.0, 2.5, 10.0, 6.25]
-    freeze_pct = [0.0, 92.5, 0.0, 0.0, 0.0]
+    valid_pct = [100.0, 100.0, 7.5, 97.5, 90.0, 93.75]
+    cue_excl_pct = [0.0, 0.0, 0.0, 2.5, 10.0, 6.25]
+    freeze_pct = [0.0, 0.0, 92.5, 0.0, 0.0, 0.0]
 
     x_pos = np.arange(len(categories))
     w = 0.54
@@ -984,14 +985,16 @@ def generate_fig6(res):
         return np.array(fpr), np.array(tpr)
 
     fpr_kin_loo, tpr_kin_loo = scores_to_roc(r1_data["kinematics_only_4feat"]["probs_loo"], y_true)
+    fpr_par_loo, tpr_par_loo = scores_to_roc(r1_data["combined_parsimonious_3feat"]["probs_loo"], y_true)
     fpr_all_loo, tpr_all_loo = scores_to_roc(r1_data["combined_full_7feat"]["probs_loo"], y_true)
     fpr_eeg_loo, tpr_eeg_loo = scores_to_roc(r1_data["eeg_only_3feat"]["probs_loo"], y_true)
     fpr_all_in, tpr_all_in = scores_to_roc(r1_data["combined_full_7feat"]["probs_in"], y_true)
 
-    ax_d.plot(fpr_kin_loo, tpr_kin_loo, color=COL_BLUE, lw=2.2, label="Pose LOOCV")
-    ax_d.plot(fpr_all_loo, tpr_all_loo, color=COL_MADE, lw=2.0, ls="--", label="Combined LOOCV")
-    ax_d.plot(fpr_all_in, tpr_all_in, color=COL_MADE, lw=1.3, ls=":", alpha=0.75, label="Combined In-Sample")
-    ax_d.plot(fpr_eeg_loo, tpr_eeg_loo, color=COL_ORANGE, lw=1.8, ls="-.", label="EEG LOOCV")
+    ax_d.plot(fpr_kin_loo, tpr_kin_loo, color=COL_BLUE, lw=2.2, label="Pose 4-Feat LOOCV")
+    ax_d.plot(fpr_par_loo, tpr_par_loo, color=COL_PURPLE, lw=1.9, ls="-", label="Parsim. 3-Feat LOOCV")
+    ax_d.plot(fpr_all_loo, tpr_all_loo, color=COL_MADE, lw=2.0, ls="--", label="Full 7-Feat LOOCV")
+    ax_d.plot(fpr_all_in, tpr_all_in, color=COL_MADE, lw=1.3, ls=":", alpha=0.75, label="Full 7-Feat In-Sample")
+    ax_d.plot(fpr_eeg_loo, tpr_eeg_loo, color=COL_ORANGE, lw=1.8, ls="-.", label="EEG 3-Feat LOOCV")
     ax_d.plot([0, 1], [0, 1], color=COL_GRAY, lw=1.0, ls=":", label="Chance")
 
     ax_d.set_xlim(-0.02, 1.05)

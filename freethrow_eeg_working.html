@@ -834,6 +834,44 @@
                 this.onEEGSample = null;
                 this.onIMUSample = null;
                 this._sampleCount = 0;
+                this._lastWatchdogCount = 0;
+                this._watchdogTimer = null;
+                this._recovering = false;
+            }
+
+            _startWatchdog() {
+                this._stopWatchdog();
+                this._lastWatchdogCount = this._sampleCount;
+                this._watchdogTimer = setInterval(async () => {
+                    if (!this.connected || !this.streaming || this._recovering) return;
+                    if (this._sampleCount === this._lastWatchdogCount) {
+                        this._recovering = true;
+                        console.warn('BLE GATT watchdog detected silent buffer stall (0 samples in 500 ms) — re-subscribing...');
+                        try {
+                            for (const char of Object.values(this.channelChars)) {
+                                await char.startNotifications();
+                            }
+                            if (this.service) {
+                                const control = await this.service.getCharacteristic(MUSE_GATT_ATTR_STREAM_TOGGLE);
+                                await control.writeValue(new Uint8Array([0x02, 0x64, 0x0a]));
+                            }
+                        } catch (err) {
+                            console.warn('BLE watchdog recovery attempt failed:', err.message);
+                        } finally {
+                            this._lastWatchdogCount = this._sampleCount;
+                            this._recovering = false;
+                        }
+                    } else {
+                        this._lastWatchdogCount = this._sampleCount;
+                    }
+                }, 500);
+            }
+
+            _stopWatchdog() {
+                if (this._watchdogTimer) {
+                    clearInterval(this._watchdogTimer);
+                    this._watchdogTimer = null;
+                }
             }
 
             _emitState() {
@@ -935,10 +973,14 @@
                 }
 
                 this.streaming = Object.keys(this.channelChars).length > 0;
+                if (this.streaming) {
+                    this._startWatchdog();
+                }
                 this._emitState();
             }
 
             disconnect() {
+                this._stopWatchdog();
                 if (this.server && this.server.connected) {
                     this.server.disconnect();
                 }
@@ -1536,6 +1578,25 @@
 
                 const bandPowers = computeBandPowers(avg);
 
+                // Compute separate Frontal (AF7, AF8) and Temporal (TP9, TP10) regional band powers
+                const computeGroupBandPowers = (groupChannels) => {
+                    const groupAvg = new Array(windowSize).fill(0);
+                    let gCount = 0;
+                    groupChannels.forEach(ch => {
+                        const buf = channelDisplay[ch];
+                        if (buf && buf.length >= windowSize) {
+                            const recent = buf.slice(-windowSize);
+                            for (let i = 0; i < windowSize; i++) groupAvg[i] += recent[i];
+                            gCount++;
+                        }
+                    });
+                    if (gCount === 0) return {};
+                    for (let i = 0; i < windowSize; i++) groupAvg[i] /= gCount;
+                    return computeBandPowers(groupAvg);
+                };
+                const frontalPowers = computeGroupBandPowers(['AF7', 'AF8']);
+                const temporalPowers = computeGroupBandPowers(['TP9', 'TP10']);
+
                 Object.keys(CONFIG.frequencyBands).forEach(band => {
                     const power = bandPowers[band] || 0;
                     chartData.bands[band].push(power);
@@ -1550,7 +1611,9 @@
                         }
                         state.currentShotData.data[state.phase][band].push({
                             timestamp: now,
-                            value: power
+                            value: power,
+                            frontal: frontalPowers[band] || 0,
+                            temporal: temporalPowers[band] || 0
                         });
                     }
                 });
